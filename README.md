@@ -31,7 +31,7 @@ npm ci                                    # install exactly what the lockfile pi
 npm run docs:dev                          # dev server with hot reload
 npm run docs:build                        # production build into docs/.vitepress/dist
 npm run docs:preview                      # serve the production build locally
-node --test test/legacy-redirect.test.mjs # redirect shell tests
+node --test test/*.test.mjs              # legacy redirects and stable downloads
 ```
 
 ## Workflows
@@ -52,6 +52,19 @@ The site is built in GitHub Actions. `cf-pages.yml` runs `npm ci` and
 Wrangler to the Cloudflare Pages project `nebulalab-docs` (branch `main`); this
 deploy path does not rely on Cloudflare building from the repository. There is
 no scheduled rebuild; the home page looks up release information in the browser.
+
+## Stable Windows download
+
+Use <https://nebulalab.app/download/latest> for the latest Windows x64 installer.
+The Cloudflare Pages Function in `functions/download/latest.js` checks GitHub's
+latest stable tag and installer availability on each request. It returns a
+non-cacheable 302 to the versioned asset, or to the official release page if
+the lookup fails. The installer stays on GitHub.
+
+Run `npx wrangler pages dev docs/.vitepress/dist` from the repository root
+after building to test the function. VitePress preview serves only static files.
+Check `curl -IL http://localhost:8788/download/latest` for the versioned URL
+and attachment filename. Update the function and tests if installer naming changes.
 
 ## Legacy URLs
 

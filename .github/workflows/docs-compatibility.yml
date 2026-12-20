@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: node --test test/legacy-redirect.test.mjs
+      - run: node --test test/*.test.mjs
       - run: npm ci
       - run: npm run docs:build
       - run: node scripts/build-legacy-user-pages.mjs out/legacy-user-pages
